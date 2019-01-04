@@ -46,3 +46,27 @@ y = RD(1)
 ```
 Now the expression  `RD(1)` has assigned two names, `x`, and `y`. See previous cases. A better option would be to completely disable reassignment by some AST checking voodoo.
 
+### Case 4.1 - outer var same as inner same instance
+
+```python
+with let(): 
+    x = RD(1)
+    with let():
+       y = x
+       m = y*y
+       # m displays as y*y because y is the closest var found, even if points to very same instance as x
+```        
+
+
+### Case 4.2 - outer var same as inner new instance
+
+```python
+with let(): 
+    x = RD(1)
+    with let():
+       y = RD(1)
+       m = x*x
+       # m displays as x*x because y because even if y is closer it point to a new instance
+```
+
+TODO how to force using local exprs? Maybe just manually setting `y = x` is the best to enforce substitutions ?
